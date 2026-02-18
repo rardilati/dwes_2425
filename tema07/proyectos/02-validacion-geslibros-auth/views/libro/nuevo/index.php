@@ -1,0 +1,187 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+    <?php require_once 'template/layouts/head.layout.php'; ?>
+    <title><?= $this->title ?> </title>
+</head>
+
+<body>
+    <!-- Menú fijo superior -->
+    <?php require_once 'template/partials/menu.partial.php' ?>
+
+    <!-- Capa Principal -->
+    <div class="container">
+        <br><br><br><br>
+
+        <!-- capa de mensajes -->
+        <?php require_once 'template/partials/mensaje.partial.php' ?>
+
+        <!-- capa de errores -->
+        <?php require_once 'template/partials/error.partial.php' ?>
+
+        <!-- Estilo card de bootstrap -->
+        <div class="card">
+            <div class="card-header">
+                <!-- Proteccion ataques XSS  -->
+                <h5 class="card-title"><?= htmlspecialchars($this->title) ?></h5>
+            </div>
+            <div class="card-body">
+                <!-- Formulario de Libros -->
+                <form action="<?= URL ?>libro/create" method="POST">
+
+                <!-- Proteccion CSRF  -->
+                <input type="hidden" name="csrf_token" value="<?=htmlspecialchars( $_SESSION['csrf_token'] ?? '') ?>">
+
+                <!-- id oculto -->
+                    <!-- Tengo que pasar el id oculto para que el controlador pueda validar doblemente el id -->
+                    <input type="number" class="form-control" name="id" value="<?= $this->libro->id ?>" hidden>
+
+                    <!-- Título -->
+                    <div class="mb-3">
+                        <label for="titulo" class="form-label">Título</label>
+                        <input type="text" class="form-control 
+                        <?= isset($this->error['titulo']) ? 'is-invalid' : null ?>"
+                        id="titulo" name="titulo" placeholder="Introduzca el título del libro"
+                        value="<?= htmlspecialchars($this->libro->titulo) ?>" required>
+                        <!-- mostrar posible error  -->
+                         <span class="form-text text-danger" role="alert">
+                            <?= $this->error['titulo'] ??= null ?>
+                            </span>
+                    </div>
+
+                    <!-- Select Dinámico Autores -->
+                    <div class="mb-3">
+                        <label for="autor_id" class="form-label">Autor</label>
+                        <select class="form-select
+                        <?= isset($this->error['autor_id']) ? 'is-invalid' : null ?>" 
+                        id="autor_id" name="autor_id" required>
+                            <option selected disabled>Seleccione autor</option>
+                            <!-- Mostrar lista de autores -->
+                            <?php foreach ($this->autores as $indice => $data): ?>
+                                <option value="<?= $indice ?>" <?= $this->libro->autor_id == $indice ? 'selected' : null ?>>
+                                    <?= $data ?>
+                                </option>
+                            <?php endforeach; ?>
+                            <!-- mostrar posible error  -->
+                            <span class="form-text text-danger" role="alert">
+                            <?= $this->error['autor_id'] ??= null ?>
+                        </select>
+                    </div>
+
+                    <!-- Select Dinámico Editoriales -->
+                    <div class="mb-3">
+                        <label for="editorial_id" class="form-label">Editorial</label>
+                        <select class="form-select
+                        <?= isset($this->error['editorial_id']) ? 'is-invalid' : null ?>"
+                        id="editorial_id" name="editorial_id" required>
+                            <option selected disabled>Seleccione editorial</option>
+                            <!-- Mostrar lista de editoriales -->
+                            <?php foreach ($this->editoriales as $indice => $data): ?>
+                                <option value="<?= $indice ?>" <?= $this->libro->editorial_id == $indice ? 'selected' : null ?>>
+                                    <?= $data ?>
+                                </option>
+                            <?php endforeach; ?>
+                            <!-- mostrar posible error  -->
+                            <span class="form-text text-danger" role="alert">   
+                              <?= $this->error['editorial_id'] ??= null ?>
+                            </span>
+                        </select>
+                    </div>
+
+                    <!-- Precio -->
+                    <div class="mb-3">
+                        <label for="precio" class="form-label">Precio (€)</label>
+                        <input type="text" class="form-control
+                        <?= isset($this->error['precio']) ? 'is-invalid' : null ?>"
+                        id="precio" name="precio" 
+                        value="<?= htmlspecialchars($this->libro->precio) ?>" min="0" step="0.01" required>
+                        <!-- mostrar posible error  -->
+                        <span class="form-text text-danger" role="alert">
+                            <?= $this->error['precio'] ??= null ?>
+                        </span>
+                    </div>
+
+                    <!-- Stock -->
+                    <div class="mb-3">
+                        <label for="stock" class="form-label">Stock</label>
+                        <input type="text" class="form-control
+                        <?= isset($this->error['stock']) ? 'is-invalid' : null ?>" 
+                        id="stock" name="stock" value="<?= htmlspecialchars($this->libro->stock) ?>" min="0" >
+                        <!-- mostrar posible error  -->
+                        <span class="form-text text-danger" role="alert">
+                            <?= $this->error['stock'] ??= null ?>
+                        </span>
+                    </div>
+
+                    <!-- Fecha Edición -->
+                    <div class="mb-3">
+                        <label for="fecha_edicion" class="form-label">Fecha de Edición</label>
+                        <input type="date" class="form-control" 
+                        id="fecha_edicion" name="fecha_edicion" 
+                        value="<?= htmlspecialchars($this->libro->fecha_edicion) ?>" required>
+                        <!-- mostrar posible error  -->
+                        <span class="form-text text-danger" role="alert">
+                            <?= $this->error['fecha_edicion'] ??= null ?>
+                        </span>
+                    </div>
+
+
+                    <!-- ISBN -->
+                    <div class="mb-3">
+                        <label for="isbn" class="form-label">ISBN</label>
+                        <input type="text" class="form-control
+                        <?= isset($this->error['isbn']) ? 'is-invalid' : null ?>" 
+                        id="isbn" name="isbn" 
+                        value="<?= htmlspecialchars($this->libro->isbn) ?>" pattern="^[0-9]{13}$" title="13 digitos" required>
+                        <!-- mostrar posible error  -->
+                        <span class="form-text text-danger" role="alert">
+                            <?= $this->error['isbn'] ??= null ?>
+                        </span>
+                    </div>
+
+                    <!-- Lista Checkbox Dinámica Géneros -->
+                    <div class="mb-3">
+                        <label for="generos_id" class="form-label">Seleccione Géneros</label>
+                        <div>
+                            <!-- Mostrar lista de géneros -->
+                            <?php foreach ($this->generos as $indice => $data): ?>
+                                <div class="form-check">
+                                    <input class="form-check-input" type="checkbox"
+                                      id="generos_id"  name="generos_id[]"
+                                        value="<?= $indice ?>" <?= in_array($indice, $this->libro->generos_id) ? 'checked' : null ?>
+                                        
+                                    >
+                                    <label class="form-check-label" for="genero_<?= $indice ?>">
+                                        <?= $data ?>
+                                    </label>
+                                </div>
+                            <?php endforeach; ?>
+                            <!-- mostrar posible error  -->
+                            <span class="form-text text-danger" role="alert">
+                                <?= $this->error['generos_id'] ??= null ?>
+                            </span>
+                        </div>
+                    </div>
+                    
+                    <div class="card-footer">
+                        <!-- botones de acción -->
+                        <a class="btn btn-secondary" href="<?= URL ?>libro" role="button" onclick="return confirm('¿Estás seguro de que desea cancelar? Se perderán los datos ingresados)">Cancelar</a>
+                        <button type="reset" class="btn btn-danger">Borrar</button>
+                        <button type="submit" class="btn btn-primary">Enviar</button>
+                    </div>
+                </form>
+                <!-- Fin formulario nuevo libro -->
+            </div>
+            <br><br><br>
+
+        </div>
+
+        <!-- /.container -->
+
+        <?php require_once 'template/partials/footer.partial.php' ?>
+        <?php require_once 'template/layouts/javascript.layout.php' ?>
+
+</body>
+
+</html>
