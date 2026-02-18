@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <?php include 'views/layouts/layout.head.html'; ?>
+    <title>Nuevo Corredor - BBDD maratoon </title>
+</head>
+
+<body>
+    <!-- Capa Principal -->
+    <div class="container">
+
+        <!-- Encabezado proyecto -->
+        <?php include 'views/partials/partial.header.php'; ?>
+
+        <legend>Formulario Nuevo Corredor</legend>
+
+        <!-- Formulario Nuevo libro -->
+
+        <form action="create.php" method="POST">
+
+            <!-- Nombre -->
+            <div class="mb-3">
+                <label for="nombre" class="form-label">Nombre</label>
+                <input type="text" class="form-control" name="nombre">
+            </div>
+            <!-- Apellidos -->
+            <div class="mb-3">
+                <label for="apellidos" class="form-label">Apellidos</label>
+                <input type="text" class="form-control" name="apellidos">
+            </div>
+
+            <div class="mb-3">
+                <label for="apellidos" class="form-label">Ciudad</label>
+                <input type="text" class="form-control" name="ciudad">
+            </div>
+            <!-- Fecha Nacimiento -->
+            <div class="mb-3">
+                <label for="fechaNac" class="form-label">Fecha Nacimiento</label>
+                <input type="date" class="form-control" name="fechaNac">
+            </div>
+
+            <!-- Sexo -->
+
+            <div class="mb-3">
+                <label class="form-label">Sexo</label><br>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="masculino" value="masculino">
+                    <label class="form-check-label" for="masculino">Masculino</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="femenino" value="femenino">
+                    <label class="form-check-label" for="femenino">Femenino</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" name="sexo" id="otro" value="otro">
+                    <label class="form-check-label" for="otro">Sin especificar</label>
+                </div>
+            </div>
+
+
+
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label for="email" class="form-label">Email</label>
+                <input type="email" class="form-control" name="email">
+            </div>
+
+            <!-- Dni -->
+            <div class="mb-3">
+                <label for="dni" class="form-label">Dni</label>
+                <input type="text" class="form-control" name="dni">
+            </div>
+
+            <!-- Edad -->
+            <div class="mb-3">
+                <label for="telefono" class="form-label">Edad</label>
+                <input type="tel" class="form-control" name="edad">
+            </div>
+
+
+            <!-- Select Dinámico Categorías -->
+            <div class="mb-3">
+                <label for="curso" class="form-label">Categorías</label>
+                <select class="form-select" name="id_curso">
+                    <option selected disabled>Seleccione categoría</option>
+                    <!-- mostrar lista cucrsos -->
+                    <?php foreach ($categorias as $data): ?>
+                        <option value="<?= $data['id'] ?>">
+                            <?= $data['categoria'] ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <!-- Select Dinámico Clubs -->
+            <div class="mb-3">
+                <label for="curso" class="form-label">Club</label>
+                <select class="form-select" name="id_curso">
+                    <option selected disabled>Seleccione club</option>
+                    <!-- mostrar lista cucrsos -->
+                    <?php foreach ($clubs as $data): ?>
+                        <option value="<?= $data['id'] ?>">
+                            <?= $data['club'] ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <!-- botones de acción -->
+            <a class="btn btn-secondary" href="index.php" role="button">Cancelar</a>
+            <button type="reset" class="btn btn-danger">Borrar</button>
+            <button type="submit" class="btn btn-primary">Enviar</button>
+
+        </form>
+        <!-- Fin formulario nuevo artículo -->
+    </div>
+    <br><br><br>
+
+    <!-- Pie del documento -->
+    <?php include 'views/partials/partial.footer.php'; ?>
+
+    <!-- Bootstrap Javascript y popper -->
+    <?php include 'views/layouts/layout.javascript.html'; ?>
+
+
+</body>
+
+</html>

@@ -1,0 +1,45 @@
+<?php
+
+    /*
+        archivo: class.profesor.php
+        titulo:  define la clase profesor sin propiead encapsulamiento
+    */
+
+    class Class_profesor {
+
+        public $id;
+        public $nombre;
+        public $apellidos;
+        public $nrp;
+        public $fecha_nacimiento;
+        public $poblacion;
+
+        public $especialidad;
+        public $asignaturas;
+
+
+        public function __construct(
+            $id = null,
+            $nombre = null, 
+            $apellidos = null, 
+            $nrp = null, 
+            $fecha_nacimiento = null, 
+            $poblacion = null, 
+            $especialidad = [],
+            $asignaturas = []
+
+            ) {
+                
+                $this->id = $id;
+                $this->nombre = $nombre;
+                $this->apellidos = $apellidos;
+                $this->nrp = $nrp;
+                $this->fecha_nacimiento = $fecha_nacimiento;
+                $this->poblacion = $poblacion;
+                $this->especialidad = $especialidad;
+                $this->asignaturas = $asignaturas;
+
+
+            } 
+
+    }
